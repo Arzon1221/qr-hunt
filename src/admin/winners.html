@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ganadores – Cacería de Premios</title>
+  <link rel="stylesheet" href="/admin/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Ganadores</h1>
+    <p>Listado de personas que ya tienen premio asignado.</p>
+    <table id="w"></table>
+  </main>
+  <script>
+    async function load() {
+      const res = await fetch('/api/admin/winners');
+      const data = await res.json();
+      const winners = data.winners || [];
+      const t = document.getElementById('w');
+      t.innerHTML =
+        '<tr><th>Nombre y apellido</th><th>Email</th><th>Premio</th><th>Fecha / hora</th></tr>' +
+        winners.map(w => `
+          <tr>
+            <td>${w.usuario}</td>
+            <td>${w.email}</td>
+            <td>${w.premio}</td>
+            <td>${w.created_at}</td>
+          </tr>
+        `).join('');
+    }
+    load();
+    // refresca cada 10 segundos
+    setInterval(load, 10000);
+  </script>
+</body>
+</html>

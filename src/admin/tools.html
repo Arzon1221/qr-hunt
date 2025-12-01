@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herramientas admin – Cacería de Premios</title>
+  <link rel="stylesheet" href="/admin/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Herramientas de administración</h1>
+
+    <section style="margin-bottom:24px;">
+      <h2>Desbloquear participante</h2>
+      <p>Usá esto si alguien se equivocó y querés que pueda volver a jugar.</p>
+      <form id="unlock-form">
+        <input
+          type="email"
+          id="unlock-email"
+          placeholder="Email del participante"
+          required
+          style="padding:8px 10px; width:260px; margin-right:8px;"
+        />
+        <button type="submit">Desbloquear</button>
+      </form>
+      <p id="unlock-msg"></p>
+    </section>
+
+    <section style="border-top:1px solid #334; padding-top:16px;">
+      <h2>Reset de evento</h2>
+      <p>
+        Borra <strong>todos los usuarios y premios asignados</strong>,
+        pero mantiene los premios y códigos QR.
+        Útil para pasar de pruebas al evento real.
+      </p>
+      <button id="reset-btn" style="background:#ff6b6b;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;">
+        Hacer reset total
+      </button>
+      <p id="reset-msg"></p>
+    </section>
+  </main>
+
+  <script>
+    // Desbloquear
+    const unlockForm = document.getElementById('unlock-form');
+    const unlockEmail = document.getElementById('unlock-email');
+    const unlockMsg = document.getElementById('unlock-msg');
+
+    unlockForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      unlockMsg.textContent = 'Procesando...';
+      try {
+        const res = await fetch('/api/admin/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: unlockEmail.value })
+        });
+        const data = await res.json();
+        unlockMsg.textContent = data.message || (data.ok ? 'Listo.' : 'Error.');
+      } catch (err) {
+        console.error(err);
+        unlockMsg.textContent = 'Error al conectar con el servidor.';
+      }
+    });
+
+    // Reset total
+    const resetBtn = document.getElementById('reset-btn');
+    const resetMsg = document.getElementById('reset-msg');
+
+    resetBtn.addEventListener('click', async () => {
+      if (!confirm('¿Seguro que querés borrar todos los usuarios y premios asignados?')) return;
+      resetMsg.textContent = 'Procesando reset...';
+      try {
+        const res = await fetch('/api/admin/reset', { method: 'POST' });
+        const data = await res.json();
+        resetMsg.textContent = data.message || (data.ok ? 'Reset hecho.' : 'Error.');
+      } catch (err) {
+        console.error(err);
+        resetMsg.textContent = 'Error al conectar con el servidor.';
+      }
+    });
+  </script>
+</body>
+</html>

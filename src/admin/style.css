@@ -1,0 +1,6 @@
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0b1020;color:#eef}
+.wrap{max-width:960px;margin:40px auto;padding:24px}
+h1{margin:0 0 16px}
+#t{width:100%;border-collapse:collapse;background:#141c3a}
+#t th,#t td{padding:10px 12px;border-bottom:1px solid #223}
+#t th{background:#1a2550;text-align:left}

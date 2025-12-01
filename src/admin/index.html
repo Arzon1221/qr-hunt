@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin – Cacería de Premios</title>
+  <link rel="stylesheet" href="/admin/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Admin</h1>
+    <table id="t"></table>
+  </main>
+  <script>
+    fetch('/api/admin/summary').then(r=>r.json()).then(({prizes})=>{
+      const t = document.getElementById('t');
+      t.innerHTML = '<tr><th>Premio</th><th>Stock</th><th>Asignados</th><th>Restantes</th></tr>'+
+        prizes.map(p=>`<tr><td>${p.name}</td><td>${p.stock}</td><td>${p.claimed}</td><td>${p.stock-p.claimed}</td></tr>`).join('');
+    });
+  </script>
+</body>
+</html>
